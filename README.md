@@ -79,7 +79,7 @@ GET /api/generate?query=law
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/legal-document-search-portal.git
+https://github.com/shadeshsaha/Legal-Document-Search-Portal-Backend-Golang.git
 cd legal-document-search-portal/backend-go
 
 # 2. Initialize Go module

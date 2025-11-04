@@ -11,19 +11,26 @@ import (
 )
 
 func main() {
+	// Create a new Gorilla Mux router
 	router := mux.NewRouter()
 
-	// Register routes
+	// Register the /api/generate route/routes:
 	router.HandleFunc("/api/generate", routes.GenerateHandler).Methods("GET")
 
-	// Enable CORS for frontend access
-	handler := cors.New(cors.Options{
-		AllowedOrigins: []string{"*"},
+	// Enable CORS so frontend (React) can access this backend
+	corsHandler := cors.New(cors.Options{
+		AllowedOrigins: []string{"*"}, // Allow requests from all origins
 		AllowedMethods: []string{"GET", "POST", "OPTIONS"},
 		AllowedHeaders: []string{"Content-Type"},
 	}).Handler(router)
 
+	// Define server port
 	port := "4000"
 	fmt.Printf("✅ Backend running on port: http://localhost:%s\n", port)
-	log.Fatal(http.ListenAndServe(":"+port, handler))
+	
+	// Start the server
+	err := http.ListenAndServe(":"+port, corsHandler)
+	if (err != nil) {
+		log.Fatalf("❌ Failed to start server: %v", err)
+	}
 }
